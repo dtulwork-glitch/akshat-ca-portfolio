@@ -1,0 +1,887 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akshat - Chartered Accountant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500&family=Playfair+Display:wght@700&family=Outfit:wght@400;500&family=Libre+Baskerville:wght@700&family=Source+Sans+3:wght@400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Colors */
+      --color-ink: #1A1F2E;
+      --color-authority: #162040;
+      --color-gold: #B8963E;
+      --color-gold-light: #D4AF68;
+      --color-surface: #FAFAF8;
+      --color-surface-2: #F2F0EC;
+      --color-border: #E2DDD6;
+      --color-text-body: #3D3D3D;
+      --color-text-muted: #7A7670;
+      --color-text-inverse: #FAFAF8;
+      --color-whatsapp: #25D366;
+
+      /* Typography */
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'DM Sans', sans-serif;
+      --text-hero: clamp(2.8rem, 6vw, 5rem);
+      --text-display: clamp(1.8rem, 3vw, 2.8rem);
+      --text-title: 1.4rem;
+      --text-body: 1rem;
+      --text-small: 0.875rem;
+
+      /* Spacing */
+      --space-1: 0.5rem;
+      --space-2: 1rem;
+      --space-3: 1.5rem;
+      --space-4: 2rem;
+      --space-6: 3rem;
+      --space-8: 4rem;
+      --space-12: 6rem;
+      --space-16: 8rem;
+
+      /* Layout */
+      --max-width: 1100px;
+      --gutter: clamp(1.5rem, 5vw, 4rem);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-surface);
+      color: var(--color-text-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .animate-delay-1 { animation-delay: 0.1s; }
+    .animate-delay-2 { animation-delay: 0.2s; }
+    .animate-delay-3 { animation-delay: 0.3s; }
+    .animate-delay-4 { animation-delay: 0.4s; }
+    .animate-delay-5 { animation-delay: 0.5s; }
+    .animate-delay-6 { animation-delay: 0.6s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up {
+        animation: none;
+        opacity: 1;
+      }
+    }
+
+    /* Nav */
+    .nav {
+      background: white;
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-3) var(--gutter);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .nav-firm {
+      font-family: var(--font-display);
+      font-size: var(--text-title);
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    .nav-phone {
+      font-family: var(--font-body);
+      font-size: var(--text-small);
+      font-weight: 500;
+      color: var(--color-text-body);
+      text-decoration: none;
+    }
+
+    .nav-phone:hover {
+      color: var(--color-gold);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--color-authority);
+      color: var(--color-text-inverse);
+      padding: var(--space-12) var(--gutter);
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: var(--text-hero);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--color-text-inverse);
+      margin-bottom: var(--space-2);
+    }
+
+    .hero-designation {
+      font-family: var(--font-body);
+      font-size: var(--text-small);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: var(--space-1);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      color: var(--color-text-inverse);
+      opacity: 0.9;
+      margin-bottom: var(--space-4);
+    }
+
+    .hero-divider {
+      height: 1px;
+      background: var(--color-gold);
+      opacity: 0.3;
+      border: none;
+      margin: var(--space-4) auto;
+      max-width: 200px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-gold);
+      color: white;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      font-weight: 500;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      min-height: 48px;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero-cta:hover {
+      background: var(--color-gold-light);
+      transform: translateY(-1px);
+    }
+
+    .credential-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+      border: 1px solid var(--color-gold);
+      border-radius: 100px;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: var(--text-small);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-text-inverse);
+    }
+
+    /* Section */
+    .section {
+      padding: var(--space-12) var(--gutter);
+    }
+
+    .section-alt {
+      background: var(--color-surface-2);
+    }
+
+    .section-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--text-display);
+      font-weight: 600;
+      color: var(--color-ink);
+      margin-bottom: var(--space-6);
+      text-align: center;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .service-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-gold);
+      border-radius: 4px;
+      padding: var(--space-4);
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(26, 31, 46, 0.08);
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(26, 31, 46, 0.12);
+    }
+
+    .service-card-title {
+      font-family: var(--font-display);
+      font-size: var(--text-title);
+      font-weight: 600;
+      color: var(--color-ink);
+      margin-bottom: var(--space-2);
+    }
+
+    .service-card-description {
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.7;
+      color: var(--color-text-body);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8);
+      align-items: center;
+    }
+
+    .about-quote {
+      font-family: var(--font-display);
+      font-size: var(--text-display);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--color-ink);
+      position: relative;
+      padding-left: var(--space-4);
+      border-left: 3px solid var(--color-gold);
+    }
+
+    .about-content p {
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.7;
+      color: var(--color-text-body);
+      margin-bottom: var(--space-3);
+    }
+
+    .about-stat {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    .about-stat-number {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--color-gold);
+      line-height: 1;
+    }
+
+    .about-stat-label {
+      font-family: var(--font-body);
+      font-size: var(--text-small);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Contact */
+    .contact {
+      background: var(--color-authority);
+      color: var(--color-text-inverse);
+      padding: var(--space-12) var(--gutter);
+    }
+
+    .contact-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-display);
+      font-weight: 600;
+      color: var(--color-text-inverse);
+      margin-bottom: var(--space-4);
+    }
+
+    .contact-phone {
+      font-family: var(--font-display);
+      font-size: var(--text-display);
+      font-weight: 600;
+      color: var(--color-text-inverse);
+      text-decoration: none;
+      display: block;
+      margin-bottom: var(--space-3);
+    }
+
+    .contact-phone:hover {
+      color: var(--color-gold-light);
+    }
+
+    .contact-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-whatsapp);
+      color: white;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      font-weight: 500;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      min-height: 48px;
+      margin-bottom: var(--space-4);
+    }
+
+    .contact-whatsapp:hover {
+      background: #1fbe58;
+      transform: translateY(-1px);
+    }
+
+    .contact-email {
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      color: var(--color-text-inverse);
+      text-decoration: none;
+      display: block;
+      margin-bottom: var(--space-2);
+    }
+
+    .contact-email:hover {
+      color: var(--color-gold-light);
+    }
+
+    .contact-address {
+      font-family: var(--font-body);
+      font-size: var(--text-small);
+      line-height: 1.7;
+      color: var(--color-text-muted);
+    }
+
+    .contact-map {
+      width: 100%;
+      height: 400px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      font-size: var(--text-small);
+      color: var(--color-text-muted);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--color-ink);
+      color: var(--color-text-muted);
+      padding: var(--space-4) var(--gutter);
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      font-family: var(--font-body);
+      font-size: var(--text-small);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .footer-divider {
+      color: var(--color-gold);
+      opacity: 0.3;
+    }
+
+    /* Mobile Sticky CTA */
+    .mobile-sticky-cta {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-sticky-cta {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: var(--space-2);
+        background: white;
+        border-top: 1px solid var(--color-border);
+        z-index: 100;
+      }
+
+      .mobile-sticky-cta .contact-whatsapp {
+        width: 100%;
+        margin: 0;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+      }
+
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-1);
+      }
+
+      .animate-fade-up {
+        animation: none;
+        opacity: 1;
+      }
+    }
+
+    /* Tweaks Panel */
+    .tweaks-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      background: var(--color-authority);
+      color: var(--color-gold);
+      border: 1px solid var(--color-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1000;
+      transition: all 0.2s ease;
+    }
+
+    .tweaks-toggle:hover {
+      background: var(--color-ink);
+      transform: scale(1.05);
+    }
+
+    .tweaks-panel {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 280px;
+      background: var(--color-authority);
+      border: 1px solid var(--color-gold);
+      border-radius: 4px;
+      padding: var(--space-3);
+      z-index: 1000;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .tweaks-panel.open {
+      display: block;
+    }
+
+    .tweaks-panel h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-title);
+      font-weight: 600;
+      color: var(--color-text-inverse);
+      margin-bottom: var(--space-3);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid rgba(184, 150, 62, 0.3);
+    }
+
+    .tweaks-section {
+      margin-bottom: var(--space-3);
+    }
+
+    .tweaks-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .tweaks-label {
+      font-family: var(--font-body);
+      font-size: var(--text-small);
+      font-weight: 500;
+      color: var(--color-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-2);
+      display: block;
+    }
+
+    .tweaks-radio-group,
+    .tweaks-toggle-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .tweaks-radio,
+    .tweaks-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      cursor: pointer;
+    }
+
+    .tweaks-radio input,
+    .tweaks-toggle input {
+      cursor: pointer;
+    }
+
+    .tweaks-radio label,
+    .tweaks-toggle label {
+      font-family: var(--font-body);
+      font-size: var(--text-small);
+      color: var(--color-text-inverse);
+      cursor: pointer;
+    }
+
+    /* Print Styles */
+    @media print {
+      .nav,
+      .tweaks-toggle,
+      .tweaks-panel,
+      .mobile-sticky-cta,
+      .hero-cta,
+      .contact-whatsapp {
+        display: none !important;
+      }
+
+      .hero,
+      .contact {
+        background: white;
+        color: var(--color-ink);
+      }
+
+      .hero-name,
+      .contact-phone {
+        color: var(--color-ink);
+      }
+
+      .section {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav animate-fade-up">
+    <div class="nav-inner">
+      <div class="nav-firm">Akshat & Co</div>
+      <a href="tel:+91 98765 43210" class="nav-phone">+91 98765 43210</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero animate-fade-up animate-delay-1">
+    <div class="hero-inner">
+      <h1 class="hero-name">Akshat</h1>
+      <p class="hero-designation">Chartered Accountant Â· Coimbatore</p>
+      <p class="hero-tagline">Precision-driven statutory audits and tax strategies for the growing industrial landscape of Coimbatore.</p>
+      <hr class="hero-divider">
+      <a href="https://wa.me/919876543210" class="hero-cta" target="_blank" rel="noopener">WhatsApp</a>
+      <div class="credential-badge">
+        <span>ICAI</span>
+        <span>444444</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section animate-fade-up animate-delay-2">
+    <div class="section-inner">
+      <h2 class="section-title">Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-card-title">Statutory Audit</div>
+          <div class="service-card-description">Ensures absolute financial transparency and regulatory compliance for your business operations.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-title">Tax Planning</div>
+          <div class="service-card-description">Strategic optimization of tax liabilities to maximize your firm's annual retained earnings.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-title">GST Compliance</div>
+          <div class="service-card-description">Error-free digital filing and reconciliation to safeguard your business from penalties.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-title">Corporate Law</div>
+          <div class="service-card-description">Navigating structural legal complexities to ensure your enterprise remains robustly compliant.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-title">Internal Audit</div>
+          <div class="service-card-description">Identifying operational leaks to fortify your organization’s internal controls and efficiency.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section section-alt animate-fade-up animate-delay-3">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-quote">"Precision-driven statutory audits and tax strategies for the growing industrial landscape of Coimbatore."</div>
+        <div class="about-content">
+          <p>Akshat & Co brings a decade of specialized accounting expertise to businesses and industrial units across Coimbatore. The firm excels in navigating complex statutory audits and corporate law requirements with meticulous attention to detail. Clients experience a seamless blend of authoritative technical knowledge and a highly personalized approach to financial growth.</p>
+          <div class="about-stat">
+            <div class="about-stat-number">10</div>
+            <div class="about-stat-label">Years of<br>Experience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact animate-fade-up animate-delay-4">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <a href="tel:+91 98765 43210" class="contact-phone">+91 98765 43210</a>
+        <a href="https://wa.me/919876543210" class="contact-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:akshat@example.com" class="contact-email">akshat@example.com</a>
+        <p class="contact-address">123, RS Puram, Coimbatore, Tamil Nadu</p>
+      </div>
+      <div class="contact-map">
+        <iframe width='100%' height='400' frameborder='0' src='https://maps.google.com/maps?q=123%2C%20RS%20Puram%2C%20Coimbatore%2C%20Tamil%20Nadu&output=embed'></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Akshat & Co</span>
+      <span class="footer-divider">Â·</span>
+      <span>ICAI 444444</span>
+      <span class="footer-divider">Â·</span>
+      <span>Coimbatore</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky CTA -->
+  <div class="mobile-sticky-cta">
+    <a href="https://wa.me/919876543210" class="contact-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <!-- Tweaks Panel -->
+  <button class="tweaks-toggle" id="tweaksToggle" aria-label="Toggle tweaks panel">âš™</button>
+  <div class="tweaks-panel" id="tweaksPanel">
+    <h3>Tweaks</h3>
+    
+    <div class="tweaks-section">
+      <span class="tweaks-label">Colour Theme</span>
+      <div class="tweaks-radio-group">
+        <div class="tweaks-radio">
+          <input type="radio" name="theme" id="theme-navy" value="navy" checked>
+          <label for="theme-navy">Navy Gold</label>
+        </div>
+        <div class="tweaks-radio">
+          <input type="radio" name="theme" id="theme-forest" value="forest">
+          <label for="theme-forest">Forest</label>
+        </div>
+        <div class="tweaks-radio">
+          <input type="radio" name="theme" id="theme-charcoal" value="charcoal">
+          <label for="theme-charcoal">Charcoal</label>
+        </div>
+        <div class="tweaks-radio">
+          <input type="radio" name="theme" id="theme-slate" value="slate">
+          <label for="theme-slate">Slate</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="tweaks-section">
+      <span class="tweaks-label">Font Pairing</span>
+      <div class="tweaks-radio-group">
+        <div class="tweaks-radio">
+          <input type="radio" name="font" id="font-classic" value="classic" checked>
+          <label for="font-classic">Classic</label>
+        </div>
+        <div class="tweaks-radio">
+          <input type="radio" name="font" id="font-editorial" value="editorial">
+          <label for="font-editorial">Editorial</label>
+        </div>
+        <div class="tweaks-radio">
+          <input type="radio" name="font" id="font-modern" value="modern">
+          <label for="font-modern">Modern</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="tweaks-section">
+      <span class="tweaks-label">Density</span>
+      <div class="tweaks-toggle-group">
+        <div class="tweaks-toggle">
+          <input type="checkbox" id="density-compact">
+          <label for="density-compact">Compact</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tweaks Panel Toggle
+    const tweaksToggle = document.getElementById('tweaksToggle');
+    const tweaksPanel = document.getElementById('tweaksPanel');
+
+    tweaksToggle.addEventListener('click', () => {
+      tweaksPanel.classList.toggle('open');
+    });
+
+    // Close panel when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!tweaksPanel.contains(e.target) && !tweaksToggle.contains(e.target)) {
+        tweaksPanel.classList.remove('open');
+      }
+    });
+
+    // Theme Changes
+    const themes = {
+      navy: {
+        authority: '#162040',
+        gold: '#B8963E'
+      },
+      forest: {
+        authority: '#1A2E1A',
+        gold: '#7FB069'
+      },
+      charcoal: {
+        authority: '#1C1C1E',
+        gold: '#E5C07B'
+      },
+      slate: {
+        authority: '#1E2D40',
+        gold: '#4A9EBF'
+      }
+    };
+
+    const themeInputs = document.querySelectorAll('input[name="theme"]');
+    themeInputs.forEach(input => {
+      input.addEventListener('change', (e) => {
+        const theme = themes[e.target.value];
+        document.documentElement.style.setProperty('--color-authority', theme.authority);
+        document.documentElement.style.setProperty('--color-gold', theme.gold);
+      });
+    });
+
+    // Font Pairing Changes
+    const fonts = {
+      classic: {
+        display: "'Cormorant Garamond', serif",
+        body: "'DM Sans', sans-serif"
+      },
+      editorial: {
+        display: "'Playfair Display', serif",
+        body: "'Outfit', sans-serif"
+      },
+      modern: {
+        display: "'Libre Baskerville', serif",
+        body: "'Source Sans 3', sans-serif"
+      }
+    };
+
+    const fontInputs = document.querySelectorAll('input[name="font"]');
+    fontInputs.forEach(input => {
+      input.addEventListener('change', (e) => {
+        const font = fonts[e.target.value];
+        document.documentElement.style.setProperty('--font-display', font.display);
+        document.documentElement.style.setProperty('--font-body', font.body);
+      });
+    });
+
+    // Density Toggle
+    const densityCheckbox = document.getElementById('density-compact');
+    const baseSpacing = {
+      1: 0.5,
+      2: 1,
+      3: 1.5,
+      4: 2,
+      6: 3,
+      8: 4,
+      12: 6,
+      16: 8
+    };
+
+    densityCheckbox.addEventListener('change', (e) => {
+      const multiplier = e.target.checked ? 0.75 : 1;
+      Object.entries(baseSpacing).forEach(([key, value]) => {
+        document.documentElement.style.setProperty(`--space-${key}`, `${value * multiplier}rem`);
+      });
+    });
+  </script>
+
+</body>
+</html>
